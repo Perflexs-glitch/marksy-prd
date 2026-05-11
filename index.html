@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marksy PRD — v1.0 MVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Kanit:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f5f6fa;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    color: #1e2533;
+    line-height: 1.7;
+  }
+
+  /* Layout */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 220px;
+    background: #0f1420;
+    padding: 28px 0;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: #fff;
+    padding: 0 24px 24px;
+    border-bottom: 1px solid #1e2740;
+    letter-spacing: -0.01em;
+  }
+
+  .sidebar-logo span { color: #f5a623; }
+
+  .sidebar-section {
+    padding: 16px 24px 8px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4a5270;
+    font-weight: 700;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 7px 24px;
+    font-size: 13px;
+    color: #8892aa;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .sidebar a:hover {
+    color: #fff;
+    border-left-color: #f5a623;
+    background: rgba(245,166,35,0.06);
+  }
+
+  .main {
+    margin-left: 220px;
+    padding: 48px 56px;
+    max-width: 960px;
+  }
+
+  /* Header */
+  .doc-header {
+    background: #0f1420;
+    border-radius: 16px;
+    padding: 40px 44px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f5a623, #ff6b35, #e05a6a);
+  }
+
+  .doc-header h1 {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .doc-header h1 span { color: #f5a623; }
+
+  .doc-header p {
+    color: #6b7a99;
+    font-size: 14px;
+  }
+
+  .doc-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-badge {
+    background: #1a2035;
+    border: 1px solid #2a3450;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #8892aa;
+  }
+
+  .meta-badge strong { color: #fff; margin-left: 4px; }
+
+  /* Section */
+  .section {
+    background: #fff;
+    border-radius: 14px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    border: 1px solid #e8ecf4;
+  }
+
+  .section-title {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #0f1420;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-num {
+    background: #f5a623;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-sub {
+    color: #7a8499;
+    font-size: 13px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f2f8;
+  }
+
+  h3 {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1e2533;
+    margin: 24px 0 10px;
+  }
+
+  h3:first-of-type { margin-top: 0; }
+
+  p { margin-bottom: 12px; color: #3d4a60; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  th {
+    background: #f5f6fa;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #4a5270;
+    border-bottom: 2px solid #e8ecf4;
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f2f8;
+    color: #3d4a60;
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafbff; }
+
+  /* Feature blocks */
+  .feature-group {
+    margin-bottom: 28px;
+  }
+
+  .feature-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fd;
+    border: 1px solid #e8ecf4;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  .feature-icon {
+    font-size: 20px;
+    width: 36px;
+    text-align: center;
+  }
+
+  .feature-name {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #0f1420;
+  }
+
+  .feature-tag {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .tag-must { background: #fdeef0; color: #e05a6a; }
+  .tag-should { background: #fff7e6; color: #f5a623; }
+  .tag-could { background: #edf7f0; color: #28a745; }
+
+  .feature-items {
+    list-style: none;
+    padding: 0 0 0 16px;
+  }
+
+  .feature-items li {
+    padding: 5px 0;
+    font-size: 14px;
+    color: #3d4a60;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .feature-items li::before {
+    content: '→';
+    color: #f5a623;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* User flow */
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 40px;
+    bottom: -8px;
+    width: 2px;
+    background: #e8ecf4;
+  }
+
+  .flow-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #0f1420;
+    color: #f5a623;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .flow-num.orange { background: #f5a623; color: #fff; }
+  .flow-num.purple { background: #7c3aed; color: #fff; }
+
+  .flow-content {
+    padding: 6px 0 20px;
+  }
+
+  .flow-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #0f1420;
+    margin-bottom: 3px;
+  }
+
+  .flow-desc {
+    font-size: 13px;
+    color: #7a8499;
+    margin: 0;
+  }
+
+  /* Data model */
+  .model-card {
+    background: #f8f9fd;
+    border: 1px solid #e8ecf4;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+
+  .model-name {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #0f1420;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .model-name code {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    background: #e8ecf4;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #4a5270;
+    font-weight: 400;
+  }
+
+  .model-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .field {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    background: #fff;
+    border: 1px solid #dde2ef;
+    border-radius: 5px;
+    padding: 3px 8px;
+    color: #4a5270;
+  }
+
+  .field.key { border-color: #f5a623; color: #c47d00; }
+
+  /* Lock-in section */
+  .lockin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .lockin-card {
+    background: #f8f9fd;
+    border: 1px solid #e8ecf4;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .lockin-title {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #0f1420;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lockin-desc {
+    font-size: 12px;
+    color: #7a8499;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin: 16px 0;
+  }
+
+  .phase-box {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid #e8ecf4;
+    position: relative;
+  }
+
+  .phase-box:first-child { border-radius: 10px 0 0 10px; }
+  .phase-box:last-child { border-radius: 0 10px 10px 0; }
+
+  .phase-box.active {
+    background: #0f1420;
+    border-color: #0f1420;
+  }
+
+  .phase-label-top {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a8499;
+    margin-bottom: 4px;
+  }
+
+  .phase-box.active .phase-label-top { color: #f5a623; }
+
+  .phase-period {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #0f1420;
+    margin-bottom: 6px;
+  }
+
+  .phase-box.active .phase-period { color: #fff; }
+
+  .phase-items {
+    font-size: 11px;
+    color: #7a8499;
+    line-height: 1.7;
+  }
+
+  .phase-box.active .phase-items { color: #8892aa; }
+
+  /* Quick actions */
+  .qa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .qa-card {
+    border: 1px solid #e8ecf4;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .qa-icon { font-size: 20px; flex-shrink: 0; }
+
+  .qa-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: #0f1420;
+    margin-bottom: 3px;
+  }
+
+  .qa-desc { font-size: 12px; color: #7a8499; margin: 0; }
+
+  /* Print */
+  @media print {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 20px; }
+    .section { break-inside: avoid; }
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 24px 16px; }
+    .lockin-grid, .qa-grid { grid-template-columns: 1fr; }
+    .timeline { flex-direction: column; }
+    .phase-box:first-child { border-radius: 10px 10px 0 0; }
+    .phase-box:last-child { border-radius: 0 0 10px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="sidebar-logo">Mark<span>sy</span></div>
+  <div class="sidebar-section">Document</div>
+  <a href="#overview">1. Overview</a>
+  <a href="#goals">2. Goals & Metrics</a>
+  <a href="#stack">3. Tech Stack</a>
+  <div class="sidebar-section">Features</div>
+  <a href="#features-org">4. Organizer</a>
+  <a href="#features-tenant">5. ผู้เช่า</a>
+  <a href="#quickactions">6. Quick Actions</a>
+  <div class="sidebar-section">Technical</div>
+  <a href="#userflow">7. User Flow</a>
+  <a href="#datamodel">8. Data Model</a>
+  <a href="#lockin">9. Lock-in Strategy</a>
+  <a href="#timeline">10. Timeline</a>
+  <a href="#outofscope">11. Out of Scope</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+  <!-- Header -->
+  <div class="doc-header">
+    <h1>Marksy <span>PRD</span></h1>
+    <p>Product Requirements Document — MVP v1.0</p>
+    <div class="doc-meta">
+      <div class="meta-badge">Version <strong>1.0</strong></div>
+      <div class="meta-badge">Status <strong>Draft</strong></div>
+      <div class="meta-badge">Date <strong>พฤษภาคม 2026</strong></div>
+      <div class="meta-badge">Scope <strong>MVP — ใช้จริงกับลูกค้า</strong></div>
+    </div>
+  </div>
+
+  <!-- 1. Overview -->
+  <div class="section" id="overview">
+    <div class="section-title"><div class="section-num">1</div> Overview</div>
+    <div class="section-sub">ภาพรวมและปัญหาที่ Marksy แก้</div>
+
+    <h3>Problem Statement</h3>
+    <p>ผู้จัดงานในไทยยังใช้วิธี Manual ทั้งระบบ — วาดผังด้วยมือ เปิดจองผ่าน LINE/Excel ตอบแชทตลอด 24 ชม. ออกบิลแบบไม่มีระบบ ทำให้ใช้เวลาเป็นเดือนกว่าจะเปิดจองได้จริง ในอุตสาหกรรมมูลค่า 3.7 แสนล้านบาท</p>
+
+    <h3>Solution</h3>
+    <p>Marksy เปลี่ยนกระบวนการทั้งหมดให้เป็นดิจิทัลในแพลตฟอร์มเดียว ลดระยะเวลาเปิดจองจากหลายเดือนเหลือ <strong>1–2 สัปดาห์</strong></p>
+
+    <h3>Target Users</h3>
+    <table>
+      <tr><th>กลุ่ม</th><th>คำอธิบาย</th><th>Pain Point หลัก</th></tr>
+      <tr><td><strong>Organizer</strong></td><td>ผู้จัดตลาด, Event, งานแสดงสินค้า ในมหาวิทยาลัย, อาคารสำนักงาน, ศูนย์ประชุม</td><td>งาน Manual เยอะ, ใช้เวลานาน, บริหารยาก</td></tr>
+      <tr><td><strong>Tenant (ผู้เช่า)</strong></td><td>ร้านค้าและแบรนด์ที่ต้องการเช่าบูธในงาน</td><td>ไม่เห็นภาพบูธก่อนจอง, ขั้นตอนจองซับซ้อน</td></tr>
+    </table>
+  </div>
+
+  <!-- 2. Goals & Metrics -->
+  <div class="section" id="goals">
+    <div class="section-title"><div class="section-num">2</div> Goals & Success Metrics</div>
+    <div class="section-sub">เป้าหมายและตัวชี้วัดความสำเร็จของ MVP</div>
+
+    <h3>MVP Goals</h3>
+    <ul class="feature-items" style="padding:0;">
+      <li>Organizer เปิดรับจองงานแรกได้ภายใน 1–2 สัปดาห์</li>
+      <li>ลดภาระการตอบแชทและจัดการข้อมูลได้อย่างมีนัยสำคัญ</li>
+      <li>เก็บ feedback จากตลาด pilot ก่อนขยาย scale</li>
+      <li>สร้าง switching cost ตั้งแต่ต้น</li>
+    </ul>
+
+    <h3>Success Metrics</h3>
+    <table>
+      <tr><th>Metric</th><th>เป้าหมาย MVP</th></tr>
+      <tr><td>Organizer ที่ Setup งานแรกสำเร็จ</td><td>≥ 80% ของผู้ทดลองใช้</td></tr>
+      <tr><td>เวลาเฉลี่ยในการ Setup งาน</td><td>≤ 2 ชั่วโมง</td></tr>
+      <tr><td>Trial → Paid Conversion</td><td>≥ 30%</td></tr>
+      <tr><td>Organizer ที่ใช้ซ้ำ (งานที่ 2 ขึ้นไป)</td><td>≥ 60%</td></tr>
+      <tr><td>อัตราการจองบูธสำเร็จของ Tenant</td><td>≥ 70%</td></tr>
+    </table>
+  </div>
+
+  <!-- 3. Tech Stack -->
+  <div class="section" id="stack">
+    <div class="section-title"><div class="section-num">3</div> Tech Stack</div>
+    <div class="section-sub">เทคโนโลยีที่เลือกใช้และเหตุผล</div>
+
+    <table>
+      <tr><th>Layer</th><th>Technology</th><th>เหตุผล</th></tr>
+      <tr><td><strong>Frontend</strong></td><td>React + Tailwind CSS</td><td>เร็ว, component ใช้ซ้ำได้, ecosystem ใหญ่</td></tr>
+      <tr><td><strong>Backend / DB</strong></td><td>Supabase (PostgreSQL)</td><td>Auth + DB + Storage ในที่เดียว เหมาะ MVP มาก</td></tr>
+      <tr><td><strong>Auth</strong></td><td>Email + Google OAuth</td><td>ง่ายสุดสำหรับ Organizer</td></tr>
+      <tr><td><strong>Payment</strong></td><td>Omise / GB Prime Pay</td><td>รองรับ QR PromptPay, เปิดบัญชีได้เร็ว</td></tr>
+      <tr><td><strong>Deploy</strong></td><td>Vercel</td><td>ฟรี, deploy ได้ใน 5 นาที, auto CI/CD</td></tr>
+      <tr><td><strong>AI (Layout)</strong></td><td>Claude API</td><td>แปลงรูปถ่ายผังงานเป็น Digital Layout อัตโนมัติ</td></tr>
+      <tr><td><strong>Drag & Drop</strong></td><td>dnd-kit หรือ react-dnd</td><td>Library สำหรับ Layout Builder</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. Organizer Features -->
+  <div class="section" id="features-org">
+    <div class="section-title"><div class="section-num">4</div> Organizer Features</div>
+    <div class="section-sub">ฟีเจอร์ทั้งหมดสำหรับผู้จัดงาน · Must = ต้องมีใน MVP · Should = ควรมี · Could = มีถ้าเวลาเหลือ</div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-name">Auth — สมัคร / เข้าสู่ระบบ</div>
+        <span class="feature-tag tag-must">MUST</span>
+      </div>
+      <ul class="feature-items">
+        <li>สมัครด้วย Email หรือ Google</li>
+        <li>Trial ฟรี 30 วัน ไม่ต้องใส่บัตรเครดิต</li>
+        <li>หลัง Trial: Subscription 2,500 บาท/งาน</li>
+        <li>ลืมรหัสผ่าน / Reset password</li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">📅</div>
+        <div class="feature-name">Event Management — สร้างและจัดการงาน</div>
+        <span class="feature-tag tag-must">MUST</span>
+      </div>
+      <ul class="feature-items">
+        <li>สร้างงานใหม่: ชื่องาน, วันที่, สถานที่, รายละเอียด, จำนวนบูธ</li>
+        <li>Duplicate งานเก่า → สร้างรอบถัดไปได้เลย ไม่ต้องเริ่มใหม่</li>
+        <li>เปิด / ปิดการรับจองได้ทันที</li>
+        <li>ตั้งราคาบูธแยกตามโซนหรือขนาด</li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">🗺️</div>
+        <div class="feature-name">Layout Builder — ออกแบบผังบูธ</div>
+        <span class="feature-tag tag-must">MUST</span>
+      </div>
+      <ul class="feature-items">
+        <li>วาดผังบูธบน Grid แบบ Drag & Drop</li>
+        <li>กำหนดขนาด ชื่อ ราคา และโซนของแต่ละบูธ</li>
+        <li>Preview ผังก่อน Publish</li>
+        <li>อัพโหลดรูปถ่ายผังงาน → AI แปลงเป็น Digital Layout อัตโนมัติ</li>
+        <li>3D Preview — ผู้เช่าเห็นภาพร้านตัวเองก่อนจอง</li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">📋</div>
+        <div class="feature-name">Dashboard — ภาพรวมงาน</div>
+        <span class="feature-tag tag-must">MUST</span>
+      </div>
+      <ul class="feature-items">
+        <li>สถานะบูธทั้งหมด: ว่าง / จองแล้ว / ชำระแล้ว แบบ Real-time</li>
+        <li>ยอดรายรับรวมและรายบูธ</li>
+        <li>รายชื่อผู้เช่าและข้อมูลการจอง</li>
+        <li>Export รายงานรายได้ (CSV/PDF)</li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">📄</div>
+        <div class="feature-name">Document — เอกสารอัตโนมัติ</div>
+        <span class="feature-tag tag-must">MUST</span>
+      </div>
+      <ul class="feature-items">
+        <li>ออกใบเสร็จรับเงินอัตโนมัติเมื่อชำระสำเร็จ</li>
+        <li>ส่งอีเมลยืนยันการจองให้ผู้เช่าอัตโนมัติ</li>
+        <li>ส่ง Reminder แจ้งเตือนผู้เช่าก่อนวันงาน</li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">📜</div>
+        <div class="feature-name">ประวัติข้อมูลสะสม (Data History)</div>
+        <span class="feature-tag tag-should">SHOULD</span>
+      </div>
+      <ul class="feature-items">
+        <li>ประวัติผู้เช่าทุกคนที่เคยจอง — รู้ว่าใครขายดี ใครชำระช้า</li>
+        <li>ประวัติ Layout งานเก่าทุกครั้ง</li>
+        <li>สถิติบูธไหนขายได้เร็ว บูธไหนค้างนาน</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. Tenant Features -->
+  <div class="section" id="features-tenant">
+    <div class="section-title"><div class="section-num">5</div> Tenant Features (ผู้เช่า)</div>
+    <div class="section-sub">ฟีเจอร์สำหรับผู้เช่าพื้นที่บูธ</div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-name">ดูและเลือกบูธ</div>
+        <span class="feature-tag tag-must">MUST</span>
+      </div>
+      <ul class="feature-items">
+        <li>เปิดลิงก์จาก Organizer → เห็นผังบูธทันที ไม่ต้องสมัครก่อน</li>
+        <li>เห็นสถานะ Real-time: ว่าง / ถูกจองแล้ว</li>
+        <li>ดู 3D Preview ว่าร้านตัวเองจะอยู่ตรงไหน หน้าตายังไง</li>
+        <li>ดูรายละเอียดบูธ: ขนาด, ราคา, โซน, สิ่งอำนวยความสะดวก</li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">📝</div>
+        <div class="feature-name">จองและชำระเงิน</div>
+        <span class="feature-tag tag-must">MUST</span>
+      </div>
+      <ul class="feature-items">
+        <li>กรอกข้อมูลร้าน: ชื่อร้าน, ประเภทสินค้า, ผู้ติดต่อ</li>
+        <li>ระบบ Lock บูธชั่วคราวระหว่างกรอกข้อมูล ป้องกันการจองซ้ำ</li>
+        <li>ชำระเงินผ่าน QR PromptPay</li>
+        <li>รับยืนยันทาง Email อัตโนมัติ พร้อมใบเสร็จ</li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <div class="feature-header">
+        <div class="feature-icon">👤</div>
+        <div class="feature-name">Tenant Account (บัญชีผู้เช่า)</div>
+        <span class="feature-tag tag-should">SHOULD</span>
+      </div>
+      <ul class="feature-items">
+        <li>สร้าง Account เก็บข้อมูลร้านไว้ — ครั้งถัดไปไม่ต้องกรอกใหม่</li>
+        <li>ดูประวัติการจองงานที่ผ่านมาทั้งหมด</li>
+        <li>Organizer invite Tenant เดิมได้เลยในงานถัดไป</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. Quick Actions -->
+  <div class="section" id="quickactions">
+    <div class="section-title"><div class="section-num">6</div> Quick Actions — ปุ่มลัดประหยัดเวลา</div>
+    <div class="section-sub">ปุ่ม Action ที่ช่วยให้ Organizer ทำงานได้เร็วขึ้นมาก กดปุ่มเดียวจบ</div>
+
+    <div class="qa-grid">
+      <div class="qa-card">
+        <div class="qa-icon">💸</div>
+        <div>
+          <div class="qa-name">ลดราคาบูธที่ว่างทั้งหมด</div>
+          <p class="qa-desc">เลือก % ที่ต้องการ กดปุ่มเดียว ราคาอัพเดตทุกบูธที่ยังว่างทันที เหมาะใช้ตอนใกล้วันงาน</p>
+        </div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">📢</div>
+        <div>
+          <div class="qa-name">Blast แจ้งเตือนผู้เช่าทุกคน</div>
+          <p class="qa-desc">ส่ง notification พร้อมกันให้ผู้เช่าทุกคนในงาน เช่น เปลี่ยน layout, แจ้ง info วันงาน</p>
+        </div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">🔁</div>
+        <div>
+          <div class="qa-name">Duplicate งานนี้</div>
+          <p class="qa-desc">คัดลอก Event และ Layout ทั้งหมดไปสร้างรอบถัดไป ปรับแก้เล็กน้อยแล้วเปิดจองได้เลย</p>
+        </div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">⏰</div>
+        <div>
+          <div class="qa-name">Reminder อัตโนมัติ</div>
+          <p class="qa-desc">ตั้งค่าครั้งเดียว ระบบส่ง reminder ให้ผู้เช่าก่อนวันงาน 3 วัน และ 1 วัน อัตโนมัติ</p>
+        </div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">🔒</div>
+        <div>
+          <div class="qa-name">ปิด / เปิดการจองทันที</div>
+          <p class="qa-desc">Toggle เปิด-ปิดรับจองได้ทันที โดยไม่ต้องแก้อะไรเพิ่ม</p>
+        </div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">📊</div>
+        <div>
+          <div class="qa-name">Export รายงานทันที</div>
+          <p class="qa-desc">กด Export ได้เลย ได้ไฟล์ CSV หรือ PDF สรุปรายได้ รายชื่อผู้เช่า สถานะบูธ ครบ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. User Flow -->
+  <div class="section" id="userflow">
+    <div class="section-title"><div class="section-num">7</div> User Flow</div>
+    <div class="section-sub">เส้นทางการใช้งานของแต่ละกลุ่ม</div>
+
+    <h3>🧑‍💼 Organizer Flow</h3>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num orange">1</div>
+        <div class="flow-content">
+          <div class="flow-title">สมัครและเริ่ม Trial 30 วัน</div>
+          <p class="flow-desc">สมัครด้วย Email / Google ไม่ต้องใส่บัตรเครดิต</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num orange">2</div>
+        <div class="flow-content">
+          <div class="flow-title">สร้าง Event</div>
+          <p class="flow-desc">กรอกชื่องาน วันที่ สถานที่ รายละเอียด</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num orange">3</div>
+        <div class="flow-content">
+          <div class="flow-title">ออกแบบ Layout บูธ</div>
+          <p class="flow-desc">วาดผังบน Grid หรืออัพโหลดรูปให้ AI แปลงให้ แล้ว Drag & Drop ปรับแต่ง</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num orange">4</div>
+        <div class="flow-content">
+          <div class="flow-title">Publish และแชร์ลิงก์</div>
+          <p class="flow-desc">เปิดรับจอง ได้ลิงก์แชร์ให้ผู้เช่าผ่าน LINE, TikTok, หรือ Social ใดก็ได้</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num orange">5</div>
+        <div class="flow-content">
+          <div class="flow-title">บริหารงานผ่าน Dashboard</div>
+          <p class="flow-desc">ดูสถานะบูธ Real-time, ใช้ Quick Actions, รับเงินอัตโนมัติ</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num orange">6</div>
+        <div class="flow-content">
+          <div class="flow-title">จบงาน Export รายงาน และ Duplicate รอบถัดไป</div>
+          <p class="flow-desc">สรุปรายได้ แล้วสร้างงานรอบถัดไปจาก Layout เดิมได้เลย</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px;">🛍️ Tenant (ผู้เช่า) Flow</h3>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num purple">1</div>
+        <div class="flow-content">
+          <div class="flow-title">รับลิงก์จาก Organizer</div>
+          <p class="flow-desc">เปิดลิงก์จาก LINE หรือ Social — ไม่ต้องสมัครก่อน</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num purple">2</div>
+        <div class="flow-content">
+          <div class="flow-title">ดูผังและเลือกบูธ</div>
+          <p class="flow-desc">เห็นผัง Real-time, ดู 3D Preview ว่าร้านจะอยู่ตรงไหน</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num purple">3</div>
+        <div class="flow-content">
+          <div class="flow-title">กรอกข้อมูลร้านและยืนยัน</div>
+          <p class="flow-desc">กรอกชื่อร้าน ประเภทสินค้า ผู้ติดต่อ</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num purple">4</div>
+        <div class="flow-content">
+          <div class="flow-title">ชำระเงิน QR PromptPay</div>
+          <p class="flow-desc">สแกน QR จ่ายได้เลย ระบบยืนยันอัตโนมัติ</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num purple">5</div>
+        <div class="flow-content">
+          <div class="flow-title">รับยืนยันและใบเสร็จทาง Email</div>
+          <p class="flow-desc">ได้ยืนยันการจองและใบเสร็จทันที</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Data Model -->
+  <div class="section" id="datamodel">
+    <div class="section-title"><div class="section-num">8</div> Data Model</div>
+    <div class="section-sub">โครงสร้างข้อมูลหลักในระบบ</div>
+
+    <div class="model-card">
+      <div class="model-name">👤 User <code>users</code></div>
+      <div class="model-fields">
+        <span class="field key">id (PK)</span>
+        <span class="field">email</span>
+        <span class="field">name</span>
+        <span class="field">role (organizer/tenant)</span>
+        <span class="field">plan (trial/paid)</span>
+        <span class="field">trial_ends_at</span>
+        <span class="field">created_at</span>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-name">📅 Event <code>events</code></div>
+      <div class="model-fields">
+        <span class="field key">id (PK)</span>
+        <span class="field key">organizer_id (FK)</span>
+        <span class="field">name</span>
+        <span class="field">location</span>
+        <span class="field">start_date</span>
+        <span class="field">end_date</span>
+        <span class="field">status (draft/open/closed)</span>
+        <span class="field">booking_link</span>
+        <span class="field">created_at</span>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-name">🗺️ Booth <code>booths</code></div>
+      <div class="model-fields">
+        <span class="field key">id (PK)</span>
+        <span class="field key">event_id (FK)</span>
+        <span class="field">name</span>
+        <span class="field">zone</span>
+        <span class="field">size</span>
+        <span class="field">price</span>
+        <span class="field">position_x</span>
+        <span class="field">position_y</span>
+        <span class="field">status (available/reserved/paid)</span>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-name">📝 Booking <code>bookings</code></div>
+      <div class="model-fields">
+        <span class="field key">id (PK)</span>
+        <span class="field key">booth_id (FK)</span>
+        <span class="field key">tenant_id (FK)</span>
+        <span class="field">shop_name</span>
+        <span class="field">product_type</span>
+        <span class="field">status (pending/confirmed/cancelled)</span>
+        <span class="field">payment_status</span>
+        <span class="field">total_amount</span>
+        <span class="field">booked_at</span>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-name">💳 Payment <code>payments</code></div>
+      <div class="model-fields">
+        <span class="field key">id (PK)</span>
+        <span class="field key">booking_id (FK)</span>
+        <span class="field">amount</span>
+        <span class="field">method (QR)</span>
+        <span class="field">status (pending/success/failed)</span>
+        <span class="field">provider_ref</span>
+        <span class="field">paid_at</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Lock-in Strategy -->
+  <div class="section" id="lockin">
+    <div class="section-title"><div class="section-num">9</div> Lock-in Strategy</div>
+    <div class="section-sub">ยิ่งใช้นาน ยิ่งเจ็บปวดถ้าจะย้ายไปที่อื่น — Switching Cost ที่ต้องสร้างตั้งแต่ MVP</div>
+
+    <div class="lockin-grid">
+      <div class="lockin-card">
+        <div class="lockin-title">📦 Data Lock-in</div>
+        <p class="lockin-desc">ประวัติผู้เช่า, Layout งานเก่า, สถิติบูธ สะสมอยู่ในระบบ ย้ายไปที่อื่น = เริ่มใหม่ตั้งแต่ศูนย์</p>
+      </div>
+      <div class="lockin-card">
+        <div class="lockin-title">🤝 Network Lock-in</div>
+        <p class="lockin-desc">Tenant มี Account ใน Marksy แล้ว Organizer invite ซ้ำได้เลย ทั้งสองฝั่งติดพร้อมกัน</p>
+      </div>
+      <div class="lockin-card">
+        <div class="lockin-title">🧠 AI Lock-in</div>
+        <p class="lockin-desc">ระบบ똑똑ขึ้นตามการใช้งาน แนะนำราคา, คาดการณ์ว่างานจะเต็มเมื่อไหร่ — AI ไม่ติดไปกับคนย้าย</p>
+      </div>
+      <div class="lockin-card">
+        <div class="lockin-title">⚙️ Workflow Lock-in</div>
+        <p class="lockin-desc">พอทีมชินกับระบบ การย้ายแปลว่าต้อง retrain คนทั้งทีม ซึ่งเจ็บปวดกว่าจ่าย subscription</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Timeline -->
+  <div class="section" id="timeline">
+    <div class="section-title"><div class="section-num">10</div> Timeline (MVP Roadmap)</div>
+    <div class="section-sub">แผนการพัฒนาใน 3 เดือนแรก</div>
+
+    <div class="timeline">
+      <div class="phase-box active">
+        <div class="phase-label-top">Month 1</div>
+        <div class="phase-period">Foundation</div>
+        <div class="phase-items">Auth<br>Event CRUD<br>Layout Builder<br>Drag & Drop</div>
+      </div>
+      <div class="phase-box">
+        <div class="phase-label-top">Month 2</div>
+        <div class="phase-period">Core Flow</div>
+        <div class="phase-items">Booking Page<br>QR Payment<br>Dashboard<br>Auto Email</div>
+      </div>
+      <div class="phase-box">
+        <div class="phase-label-top">Month 3</div>
+        <div class="phase-period">Polish</div>
+        <div class="phase-items">Quick Actions<br>AI Layout<br>3D Preview<br>Tenant Account</div>
+      </div>
+    </div>
+
+    <h3>Market Expansion Plan</h3>
+    <table>
+      <tr><th>ระยะ</th><th>ตลาด</th><th>เป้าหมาย</th></tr>
+      <tr><td><strong>ปีที่ 1</strong></td><td>มหาวิทยาลัย</td><td>เก็บข้อมูล เรียนรู้ behavior ผู้ใช้จริง</td></tr>
+      <tr><td><strong>ปีที่ 2</strong></td><td>อาคารสำนักงาน, พื้นที่เชิงพาณิชย์</td><td>ขยาย scale, เพิ่ม revenue</td></tr>
+      <tr><td><strong>ปีที่ 3</strong></td><td>ร้านสะดวกซื้อ, ศูนย์ประชุม</td><td>Enterprise tier, partnership</td></tr>
+    </table>
+  </div>
+
+  <!-- 11. Out of Scope -->
+  <div class="section" id="outofscope">
+    <div class="section-title"><div class="section-num">11</div> Out of Scope (MVP)</div>
+    <div class="section-sub">สิ่งที่ไม่ทำใน MVP แต่วางแผนไว้ในอนาคต</div>
+
+    <table>
+      <tr><th>Feature</th><th>เหตุผลที่รอ</th></tr>
+      <tr><td>การจัดการอุปกรณ์ภายในงาน</td><td>ซับซ้อน ต้องมี core flow แน่นก่อน</td></tr>
+      <tr><td>Mobile App (iOS/Android)</td><td>Web App พอสำหรับ MVP, App ใช้เวลาพัฒนานาน</td></tr>
+      <tr><td>Multi-language</td><td>เริ่มตลาดไทยก่อน</td></tr>
+      <tr><td>AI แนะนำราคาบูธ</td><td>ต้องมีข้อมูลสะสมพอก่อน</td></tr>
+      <tr><td>Integration กับ ERP / บัญชี</td><td>Enterprise feature รอ Phase 2</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
